@@ -8,6 +8,14 @@ Fully deterministic: one fixed string, no input, no network, no clock,
 no randomness. The grader runs it twice and both runs must match.
 """
 
+# Gate notes (see main() below):
+# - The bounty requires the output line to be UTF-8 text of 1-240 chars,
+#   not only whitespace. LINE is 171 chars, so it passes with margin.
+# - Only the file itself is chmodded (0o644, so the grader can read it as
+#   another user). The output directory is never chmodded: the grader owns
+#   /output, and chmod on a directory we do not own raises PermissionError,
+#   which would fail the run. makedirs(..., exist_ok=True) is all we need.
+#
 import os
 
 LINE = (
